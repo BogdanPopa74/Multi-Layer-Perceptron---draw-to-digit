@@ -72,3 +72,13 @@ class MLP:
     def predict_proba(self, batch_input):
         _, Y = self.forward(batch_input)
         return Y
+
+    def save(self, cale):
+        np.savez(cale, W1=self.W1, b1=self.b1, W2=self.W2, b2=self.b2)
+
+    def load(self, cale):
+        date = np.load(cale)
+        self.W1 = date["W1"]
+        self.b1 = date["b1"]
+        self.W2 = date["W2"]
+        self.b2 = date["b2"]
